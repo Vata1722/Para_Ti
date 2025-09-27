@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Ti 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+         .image-float {
+  position: absolute;
+  max-width: 1000px;   /* 🔹 antes era 300px */
+  max-height: 1000vh;  /* 🔹 antes era 300px */
+  border-radius: 5px;
+  object-fit:contain;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* para moviles o pantallas pequeñas*/
+@media (max-width: 500px) {
+  .image-float{
+
+    max-width: 1000px;
+    max-height: 1000px;
+  }
+  }
+
+    .card {
+      background-color: rgba(255,255,255,0.9);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+      .heart {
+  position: relative;
+  width: 100px;
+  height: 90px;
+  background-color: red;
+  transform: rotate(-45deg);
+  animation: beat 1s infinite;
+  margin: 50px auto; /* para centrar si quieres */
+}
+
+/* Para formar los lóbulos del corazón */
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 90px;
+  background-color: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -50px;
+  left: 0;
+}
+
+.heart::after {
+  top: 0;
+  left: 50px;
+}
+
+/* Animación de latido */
+@keyframes beat {
+  0%, 100% {
+    transform: rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.2);
+  }
+}
+
+
+    h1 {
+      margin-top: 60px;
+      color: #d63384;
+    }
+
+    p {
+      color: #333;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* corazones flotantes */
+    .floating-heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: floatUp 3s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.5);
+      }
+
+          
+
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="heart"></div>
+    <h1>Para Ti 💖</h1>
+    <p>
+      Eres una persona especial, gracias por estar a mi lado a pesar de las adversidades<br />
+      mi sonrisa tiene tu nombre, y mi corazón... también 💌<br />
+      Gracias por existir.
+    </p>
+    <div class="footer">Con cariño, de alguien que te quiere mucho 💕</div>
+  </div>
+          
+  <script>
+    // Este codigo es para la música casi que no lo hago jajaj //
+const card = document.querySelector('.card');
+const popSound = new Audio('pop.mp3/Pop.mp3');  // 🔥 SIN "sounds/"
+card.addEventListener('click', () => {
+    popSound.currentTime = 0;
+    popSound.play().catch(err => console.error('Error al reproducir:', err));
+    for (let i = 0; i < 6; i++) createHeart();
+      
+    //Esta es para la imagen //
+
+     const img = document.createElement('img');
+  img.src = 'Poema Especial.png'; // 👉 reemplaza con el nombre de tu imagen
+  img.className = 'image-float';
+
+  document.body.appendChild(img);
+  img.style.left = `${card.offsetLeft + card.offsetWidth/2 - 50}px`;
+  img.style.top = `${card.offsetTop + card.offsetHeight/2  - 50}px`;
+  setTimeout(()=>img.remove(),20000);
+});
+
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.textContent = '💖';
+
+      const cardRect = card.getBoundingClientRect();
+      const x = Math.random() * cardRect.width;
+      heart.style.left = (cardRect.left + x) + 'px';
+      heart.style.top = (cardRect.top + cardRect.height/2) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 20000);
+    }
+  </script>
+</body>
+</html>
+
